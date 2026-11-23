@@ -20,10 +20,12 @@ export default function App() {
   const [data, setData] = useState(null);       // null = not loaded yet
   const [symbol, setSymbol] = useState("AAPL"); // lives here because picker, chart and table all need it
 
-  useEffect(() => {                             // runs after the first render, not during it
-    fetch("/prices.json")
-      .then((response) => response.json())
-      .then((json) => setData(json));           // new state -> React renders App again, now with data
+  useEffect(() => {  
+    setTimeout(() => {
+      fetch("/prices.json")
+        .then((response) => response.json())
+        .then((json) => setData(json));
+    }, 2000);                                    // runs after the first render, not during it
   }, []);                                       // [] = only once. Without it: after every render, forever
 
   return (
@@ -37,6 +39,7 @@ export default function App() {
       </Section>
 
       <Section n={2} title="State and events">
+        <Counter />
         <Counter />
         <Counter />
         <p className="note">Two counters, two separate states: each component remembers its own.</p>

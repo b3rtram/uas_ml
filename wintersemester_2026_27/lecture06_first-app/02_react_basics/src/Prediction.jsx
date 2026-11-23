@@ -9,7 +9,7 @@ export default function Prediction({ symbol }) {
   async function ask() {
     setStatus("loading");
     try {
-      const response = await fetch(`/api/predict/${symbol}`, { method: "POST" });   // vite.config.js passes it on
+      const response = await fetch(`http://127.0.0.1:8000/api/predict/${symbol}`, { method: "POST" });   // vite.config.js passes it on
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       setResult(await response.json());
       setStatus("done");

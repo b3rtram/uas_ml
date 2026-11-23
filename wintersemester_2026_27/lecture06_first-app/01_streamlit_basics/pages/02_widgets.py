@@ -26,7 +26,7 @@ with right:
     note = st.text_area("st.text_area", height=80)
     day = st.date_input("st.date_input")
     color = st.color_picker("st.color_picker", "#C2410C")
-upload = st.file_uploader("st.file_uploader (a CSV file)", type="csv")
+    upload = st.file_uploader("st.file_uploader (a CSV file)", type="csv")
 
 st.divider()
 st.subheader("What the widgets returned in this run")

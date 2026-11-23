@@ -1,0 +1,32 @@
+:root { font-family: system-ui, sans-serif; color: #16181d; background: #f2efe7; font-size: 15px; }
+main { max-width: 1280px; margin: 0 auto; padding: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between; }
+h1 { margin: 8px 0; }
+h2 { font-size: 0.95rem; color: #c2410c; margin: 4px 0 8px; }
+section { background: white; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.bar { display: flex; gap: 6px; flex-wrap: wrap; }
+.bar input { flex: 1; min-width: 120px; }
+input, button { font: inherit; padding: 5px 10px; border: 1px solid #ccc; border-radius: 6px; background: white; }
+button { cursor: pointer; }
+button.active, button[type="submit"] { background: #16181d; color: white; border-color: #16181d; }
+button:disabled { opacity: 0.5; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+@media (max-width: 600px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+.card { background: white; border-radius: 8px; padding: 10px 14px; }
+.card .label { font-size: 0.8rem; color: #666; }
+.card .value { font-size: 1.2rem; font-weight: 600; }
+.good { color: #2f855a; }
+.bad { color: #c2410c; }
+.note { color: #666; font-size: 0.85rem; }
+.error { color: #b91c1c; }
+.prediction { font-size: 1.1rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+td, th { padding: 3px 6px; text-align: right; border-bottom: 1px solid #eee; }
+.chat { max-height: 360px; overflow-y: auto; margin-bottom: 8px; }
+.msg { padding: 8px 10px; border-radius: 8px; margin: 6px 0; }
+.msg.user { background: #16181d; color: white; margin-left: 20%; }
+.msg.assistant { background: #f2efe7; margin-right: 10%; }
+.tool { display: inline-block; font-size: 0.75rem; background: #1d5fd6; color: white; border-radius: 4px; padding: 1px 6px; margin: 0 4px 4px 0; }
+td { white-space: nowrap; }

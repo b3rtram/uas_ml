@@ -6,7 +6,7 @@ st.set_page_config(page_title="Streamlit tour", page_icon="🎈", layout="wide")
 
 pages = {
     "Elements": [
-        st.Page("pages/01_text.py", title="Text", icon="📝", default=True),
+        st.Page("pages/01_text.py", title="Text2", icon="📝", default=True),
         st.Page("pages/02_widgets.py", title="Widgets", icon="🎛️"),
         st.Page("pages/03_data.py", title="Data", icon="🧮"),
         st.Page("pages/04_charts.py", title="Charts", icon="📈"),

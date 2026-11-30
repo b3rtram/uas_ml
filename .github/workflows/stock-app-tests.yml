@@ -1,0 +1,35 @@
+# Session 8: run the Stock App tests on every push. Next week (deployment) this file gets a second job:
+# 'deploy', which only runs when 'test' is green.
+name: stock-app-tests
+
+on:
+  push:
+    paths:                                     # only when the app or its tests change
+      - "wintersemester_2026_27/lecture07_end_to_end/backend/**"
+      - "wintersemester_2026_27/lecture08_testing/**"
+      - ".github/workflows/stock-app-tests.yml"
+  pull_request:
+  workflow_dispatch:                           # 'Run workflow' button on GitHub
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: wintersemester_2026_27/lecture08_testing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          pip install -r ../lecture07_end_to_end/backend/requirements.txt
+          pip install -r 02_stock_app_tests/requirements-test.txt
+      - name: assert, approx, raises
+        run: pytest 00_assert_explained -v       # demo_red.py is not collected: it fails on purpose
+      - name: pytest basics
+        run: pytest 01_pytest_basics -v
+      - name: Stock App tests            # offline: no FMP key, no model file (not in git) -> model tests skip
+        run: pytest 02_stock_app_tests -v
